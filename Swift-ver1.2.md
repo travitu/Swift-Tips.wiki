@@ -1,5 +1,3 @@
-# Swift ver1.2
-
 ### SLComposeViewController
 
 ```Swift
