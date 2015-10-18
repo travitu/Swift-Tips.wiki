@@ -1,6 +1,44 @@
-### SLComposeViewController
+## SLComposeViewController
 
+### Requirement
+```
+iOS 6 later
+```
+```
+TARGETS / Build Phases / Link Buinary With Libraries
+Social.framework
+```
+```
+import Social
+```
+### Example
 ```Swift
+class ViewController: UIViewController {
+    
+    enum shareType: Int {
+        case Twitter
+        case Facebook
+    }
+
+    @IBOutlet weak var bt_twitter: UIButton!
+    @IBOutlet weak var bt_facebook: UIButton!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        self.bt_twitter.addTarget(self, action: "buttonTap:", forControlEvents: UIControlEvents.TouchUpInside)
+        self.bt_facebook.addTarget(self, action: "buttonTap:", forControlEvents: UIControlEvents.TouchUpInside)
+        self.bt_twitter.tag = shareType.Twitter.rawValue
+        self.bt_facebook.tag = shareType.Facebook.rawValue   
+        
+    }
+
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        // Dispose of any resources that can be recreated.
+    }
+    
+    // MARK: - showSLComposeViewController
     func showSLComposeViewController(serviceType: String) {
         if let viewController = SLComposeViewController(forServiceType: serviceType) {
             viewController.setInitialText("my message")
@@ -50,7 +88,7 @@
             self.presentViewController(viewController, animated: true, completion: nil)
         }
     }
-
+    
     // MARK: - buttonTap
     func buttonTap (sender: UIButton) {
         
@@ -68,4 +106,7 @@
         }
         
     }
+
+
+}
 ```
