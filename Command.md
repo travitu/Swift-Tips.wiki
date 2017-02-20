@@ -32,7 +32,12 @@ print(title)
 $ swift hello.swift
 Hello
 ```
-
-
+## `& swiftc`
+swiftcコマンドはSwiftで書かれたプログラムをコンパイルし、実行フィアルを作成するコマンド。
+```
+$ swiftc hello.swift
+$ ./hello
+Hello
+```
 
 
