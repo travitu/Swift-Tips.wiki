@@ -18,3 +18,6 @@ Swiftのオープンソースプロジェクトには、以下のようなコン
 ## LLDB debugger
 LLDBはオープンソースのデバッガで、SwiftプロジェクトではSwiftに対応した開発を行っている。LLDBはSwiftのREPLの実装にも使われており、LLDBはREPLと同様に操作できる。
 
+# Naming
+ここをしっかり読む  
+https://swift.org/documentation/api-design-guidelines/#naming
