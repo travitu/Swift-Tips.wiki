@@ -33,7 +33,7 @@ $ swift hello.swift
 Hello
 ```
 ## `& swiftc`
-swiftcコマンドはSwiftで書かれたプログラムをコンパイルし、実行フィアルを作成するコマンド。
+swiftcコマンドはSwiftで書かれたプログラムをコンパイルし、実行ファイルを作成するコマンド。
 ```
 $ swiftc hello.swift
 $ ./hello
