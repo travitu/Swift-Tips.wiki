@@ -1,0 +1,21 @@
+# Summary
+XcodeにはSwiftコンパイラのコマンドライン向けインターフェースの`swift`コマンドや`swiftc`コマンドがインストールされている。
+
+## Usage
+### REPL (Read-Eval-Print Loop)
+Macのターミナルで`switf`コマンドに引数なしで実行すると`REPL`が起動し、次のようなメッセージが出る。
+```
+$ swift
+Welcome to Apple Swift version 3.0.1 (swiftlang-800.0.58.6 clang-800.0.42.1). Type :help for assistance.
+  1> 
+```
+
+REPLは1行プログラムを入力する毎に結果を出力する。
+```
+  1> var a = 123
+a: Int = 123
+```
+SwiftのREPLは、先頭に`:`を付けるとREPLコマンドとして認識される。REPLを終了するコマンドは`:exit`
+```
+  2> :exit
+```
