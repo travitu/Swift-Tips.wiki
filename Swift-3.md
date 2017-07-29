@@ -42,3 +42,5 @@ var optionalValue = Optional("a")
 optionalValue = nil
 let result = optionalValue?.isEmpty  // 出力結果：nil
 ```
+## ImplicitlyUnwrappedOptional\<Wrapped\>型
+Optional\<Wrapped\>型からWrapped型の値を取り出すには明示的にアンラップする必要があるが、`ImplicitlyUnwrappedOptional\<Wrapped\>型`は値へアクセスするときに`暗黙的に強制アンラップを行う`ため、nilを許容しつつもWrapped型と同様に扱える。
