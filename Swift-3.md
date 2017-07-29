@@ -1,5 +1,5 @@
 ## Optional\<Wrapped\>型のアンラップ
-Optional\<Wrapped\>型の値からWrapped型の値を取り出すことを`アンラップ`という。
+Optional\<Wrapped\>型の値からWrapped型の値を取り出すことを`アンラップ`という。  
 アンラップには次の3つの方法がある。
 * オプショナルバインディング（optional binding）
 * ??演算子
@@ -22,10 +22,23 @@ let intValue: Int? = nil
 let newIntValue = intValue ?? 2  // intValueの値はnilで存在しないので、出力結果：2
 ```
 ### 強制アンラップ（forced unwrapping）
-`!演算子`を使ってOptional\<Wrapped\>型からWrapped型の値を取り出す方法。
+`!演算子`を使ってOptional\<Wrapped\>型からWrapped型の値を取り出す方法。  
 値が存在しない場合は実行時エラーになるので、値が必ず存在する箇所や意図的に実行時エラーを起こしたい箇所以外では使用しない方がよい。
 ```Swift
 let a: Int? = 100
 let b: Int? = 200
 let result = a! + b! // 出力結果：300
+```
+## オプショナルチェイン（optional chaining）
+アンラップをせずにWrapped型のプロパティやメソッドにアクセスする方法。  
+Optional\<Wrapped\>型の式に`?`を書いて、Wrapped型のプロパティ名やメソッド名を記述する。  
+オプショナルチェインは、Optional\<Wrapped\>型の変数や定数が`nil`だった場合は、`?`以降に記述したプロパティやメソッドへのアクセスは行われず`nil`が返る。
+```Swift
+let doubleValue = Optional(1.0)
+let infiniteValue = doubleValue?.isInfinite  // 出力結果：Optional(false)
+```
+```Swift
+var optionalValue = Optional("a")
+optionalValue = nil
+let result = optionalValue?.isEmpty  // 出力結果：nil
 ```
