@@ -1,0 +1,31 @@
+## Optional\<Wrapped\>型のアンラップ
+Optional\<Wrapped\>型の値からWrapped型の値を取り出すことを`アンラップ`という。
+アンラップには次の3つの方法がある。
+* オプショナルバインディング（optional binding）
+* ??演算子
+* 強制アンラップ（forced unwrapping）
+### オプショナルバインディング（optional binding）
+`if-let`文を使ってWrapped型の値を取り出す方法。
+```Swift
+if let 定数名 = Optional<Wrapped>型の値 {
+    値が存在する場合に実行する文
+}
+```
+### ??演算子
+`??演算子`を使って値が存在しない場合のデフォルト値を指定できる。
+```Swift
+let intValue: Int? = 1
+let newIntValue = intValue ?? 2  // intValueの値は存在するので、出力結果：1
+```
+```Swift
+let intValue: Int? = nil
+let newIntValue = intValue ?? 2  // intValueの値はnilで存在しないので、出力結果：2
+```
+### 強制アンラップ（forced unwrapping）
+`!演算子`を使ってOptional\<Wrapped\>型からWrapped型の値を取り出す方法。
+値が存在しない場合は実行時エラーになるので、値が必ず存在する箇所や意図的に実行時エラーを起こしたい箇所以外では使用しない方がよい。
+```Swift
+let a: Int? = 100
+let b: Int? = 200
+let result = a! + b! // 出力結果：300
+```
