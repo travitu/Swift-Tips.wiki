@@ -57,4 +57,85 @@ b + 3  // 実行時エラー
 #### 参考
 http://qiita.com/YusukeHosonuma/items/f6b1e9320e375e678da9
 
+## Optional\<Wrapped\>型を利用すべきとき
+常にすべてのプロパティをOptional\<Wrapped\>型で宣言すれば、予期せぬnilアクセスで実行時エラーとなることを回避できるため安全ではあるが、無駄なnilチェックなどが必要となり冗長なコードになってしまう。  
+基本的に値の不在が想定される場合にのみ使用するのがよい。
+
+例：サーバからのJSONレスポンスからHumanインスタンスを生成する例で、idとnameの値は必須だが、ageは必須ではないという仕様で設定する場合
+
+### idとnameがOptional<Wrapped>型なのでコンパイルエラーになる例
+jsonの型は[String : Any]型のため、必ず指定したキーに対して想定した型の値が存在するかはわからないため、as演算子によってダウンキャストが必要だが、idとnameはOptional\<Wrapped\>型で宣言さていないためコンパイルエラーとなる。
+```Swift
+struct Human {
+
+    let id: Int
+    let name: String
+    let age: Int?
+    
+    init(json: [String : Any]) {
+        id = json["id"] as? Int
+        name = json["name"] as? String
+        age = json["age"] as? Int
+    }
+}
+```
+### すべてのプロパティをOptional<Wrapped>型で宣言した例
+コンパイルエラーにはならないが、idやnameも使用するたびに値が存在するかチェックする必要があるため、idとnameの値は必須とする仕様とも異なり、冗長なコードにもなってしまう。
+```Swift
+struct Human {
+
+    let id: Int?
+    let name: String?
+    let age: Int?
+    
+    init(json: [String : Any]) {
+        id = json["id"] as? Int
+        name = json["name"] as? String
+        age = json["age"] as? Int
+    }
+}
+
+let json: [String : Any] = [
+    "id": 1,
+    "name": "Taro"
+]
+
+let human = Human(json: json)
+
+if let id = human.id, let name = human.name {
+    print("id:\(id), name:\(name)")
+} else {
+    print("invalid json")
+}
+```
+### 改善例
+jsonからの値の取り出しに失敗した場合はインスタンス化自体の失敗とし、仕様通りのプロパティの宣言にすることで、インスタンスの利用を安全かつ簡潔にできる。
+```Swift
+struct Human {
+    
+    let id: Int
+    let name: String
+    let age: Int?
+    
+    init?(json: [String : Any]) {
+        guard let id = json["id"] as? Int, let name = json["name"] as? String else {
+            return nil
+        }
+        self.id = id
+        self.name = name
+        self.age = json["age"] as? Int
+    }
+}
+
+let json: [String : Any] = [
+    "id": 1,
+    "name": "Taro"
+]
+
+if let human = Human(json: json) {
+    print("id:\(human.id), name:\(human.name)")
+} else {
+    print("invalid json")
+}
+```
 
