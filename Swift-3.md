@@ -42,5 +42,19 @@ var optionalValue = Optional("a")
 optionalValue = nil
 let result = optionalValue?.isEmpty  // 出力結果：nil
 ```
-## ImplicitlyUnwrappedOptional\<Wrapped\>型
-Optional\<Wrapped\>型からWrapped型の値を取り出すには明示的にアンラップする必要があるが、`ImplicitlyUnwrappedOptional\<Wrapped\>型`は値へアクセスするときに`暗黙的に強制アンラップを行う`ため、nilを許容しつつもWrapped型と同様に扱える。
+## ImplicitlyUnwrappedOptional\<Wrapped\>型　暗黙的に強制アンラップ
+変数を宣言するときに、変数の型に`!演算子`を付ける方法。`IBOutlet`などで使わている。
+Optional\<Wrapped\>型からWrapped型の値を取り出すには明示的にアンラップする必要があるが、`ImplicitlyUnwrappedOptional<Wrapped>型`は値へアクセスするときに**暗黙的に強制アンラップを行う**ため、nilを許容しつつもWrapped型と同様に扱える。シンプルに変数にアクセスできるが、値が存在せず`nil`だった場合は実行時エラーとなる。
+```Swift
+let a: Int! = 100
+a + 2  // Int型と同様に演算可能
+let b: Int! = nil
+b + 3  // 実行時エラー
+```
+## Optional\<Wrapped\> と ImplicitlyUnwrappedOptional\<Wrapped\> の使い分け
+通常はオプショナルバインディングや??演算子を使って値を取り出すのがよい。強制アンラップやImplicitlyUnwrappedOptional\<Wrapped\>型は、シンプルなコードで値を取り出すことができるが、値がnilだった場合は実行時エラーとなるため、値が確実にnilではない場合や意図的な実行時エラーを起こす場合以外での利用は避けたほうがよい。
+
+#### 参考
+http://qiita.com/YusukeHosonuma/items/f6b1e9320e375e678da9
+
+
