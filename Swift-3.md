@@ -138,4 +138,29 @@ if let human = Human(json: json) {
     print("invalid json")
 }
 ```
+## ImplicitlyUnwrappedOptional\<Wrapped\>型を利用すべきとき
+### 初期化の時だけ値が決まっておらず、値を利用するときは必ずnilではない場合
+```Swift
+@IBOutlet weak var button: UIButton!
+```
+このbuttonプロパティは、これを所有する型がインスタンス化されるタイミングでは値が入っていないが、そのあとにStoryboardから生成された値が必ず設定されるため、ImplicitlyUnwrappedOptional\<Wrapped\>型となっている。もし、これがOptional\<Wrapped\>型の場合は、値へアクセスするたびにオプショナルバインディングや強制アンラップなどが必要になる。
 
+### サブクラスの初期化より前にスーパークラスの初期化が必要な場合
+Swiftでは、スーパークラスのイニシャライザを呼び出す前にサブクラスのプロパティを初期化しておく必要があるため、サブクラスのプロパティをImplicitlyUnwrappedOptional<Wrapped>型で宣言することで、スーパークラスの初期化時にはnilとなり、それ以降では値が代入される。
+```Swift
+class SuperClass {
+    var valueA: Int = 1
+}
+
+class SubClass : SuperClass {
+    var valueB: Int! // ImplicitlyUnwrappedOptional<Wrapped>型で宣言する
+    
+    override init() {
+        super.init()
+        valueB = valueA + 1
+    }
+}
+
+SubClass().valueA  // 出力結果：1
+SubClass().valueB  // 出力結果：2
+```
