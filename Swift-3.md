@@ -156,8 +156,8 @@ class SubClass : SuperClass {
     var valueB: Int! // ImplicitlyUnwrappedOptional<Wrapped>型で宣言する
     
     override init() {
-        super.init()
-        valueB = valueA + 1
+        super.init()  // スーパークラスの初期化
+        valueB = valueA + 1  // サブクラスのプロパティの初期化
     }
 }
 
