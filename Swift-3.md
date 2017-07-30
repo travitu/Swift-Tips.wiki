@@ -51,7 +51,7 @@ a + 2  // Int型と同様に演算可能
 let b: Int! = nil
 b + 3  // 実行時エラー
 ```
-## Optional\<Wrapped\> と ImplicitlyUnwrappedOptional\<Wrapped\> の使い分け
+## 値を取り出す方法の使い分け
 通常はオプショナルバインディングや??演算子を使って値を取り出すのがよい。強制アンラップやImplicitlyUnwrappedOptional\<Wrapped\>型は、シンプルなコードで値を取り出すことができるが、値が存在せずnilだった場合は実行時エラーとなるため、値が確実に存在する場合や意図的な実行時エラーを起こす場合以外での利用は避けたほうがよい。
 
 #### 参考
