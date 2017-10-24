@@ -1,3 +1,6 @@
+## Optional\<Wrapped\>型
+値が存在するか空のいずれかを表す型
+
 ## Optional\<Wrapped\>型のアンラップ
 Optional\<Wrapped\>型の値からWrapped型の値を取り出すことを`アンラップ`という。  
 アンラップには次の3つの方法がある。
