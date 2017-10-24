@@ -11,7 +11,8 @@ if let 定数名 = Optional<Wrapped>型の値 {
     値が存在する場合に実行する文
 }
 ```
-### ??演算子（Nil-Coalescing Operator）  Coalescingの読み方（コアレシン）
+### ??演算子（Nil-Coalescing Operator） 
+Coalescingの読み方（コアレシン）  
 `??演算子`を使って値が存在しない場合のデフォルト値を指定できる。
 ```Swift
 let intValue: Int? = 1
