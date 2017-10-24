@@ -2,7 +2,7 @@
 Optional\<Wrapped\>型の値からWrapped型の値を取り出すことを`アンラップ`という。  
 アンラップには次の3つの方法がある。
 * オプショナルバインディング（optional binding）
-* ??演算子
+* ??演算子（Nil-Coalescing Operator）
 * 強制アンラップ（forced unwrapping）
 ### オプショナルバインディング（optional binding）
 `if-let`文を使ってWrapped型の値を取り出す方法。
@@ -11,7 +11,7 @@ if let 定数名 = Optional<Wrapped>型の値 {
     値が存在する場合に実行する文
 }
 ```
-### ??演算子
+### ??演算子（Nil-Coalescing Operator）
 `??演算子`を使って値が存在しない場合のデフォルト値を指定できる。
 ```Swift
 let intValue: Int? = 1
@@ -70,12 +70,12 @@ struct Human {
 
     let id: Int
     let name: String
-    let age: Int?
+    let email: String?
     
     init(json: [String : Any]) {
         id = json["id"] as? Int
         name = json["name"] as? String
-        age = json["age"] as? Int
+        email = json["email"] as? String
     }
 }
 ```
@@ -86,12 +86,12 @@ struct Human {
 
     let id: Int?
     let name: String?
-    let age: Int?
+    let email: String?
     
     init(json: [String : Any]) {
         id = json["id"] as? Int
         name = json["name"] as? String
-        age = json["age"] as? Int
+        email = json["email"] as? String
     }
 }
 
@@ -115,7 +115,7 @@ struct Human {
     
     let id: Int
     let name: String
-    let age: Int?
+    let email: String?
     
     init?(json: [String : Any]) {
         guard let id = json["id"] as? Int, let name = json["name"] as? String else {
@@ -123,7 +123,7 @@ struct Human {
         }
         self.id = id
         self.name = name
-        self.age = json["age"] as? Int
+        self.email = json["email"] as? String
     }
 }
 
