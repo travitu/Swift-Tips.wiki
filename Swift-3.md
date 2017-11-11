@@ -1,6 +1,8 @@
 ## Optional\<Wrapped\>型
 値が存在するか空のいずれかを表す型。
 変数を宣言するときに、変数の型に`?演算子`を付ける。
+* `Optional<Int>`や`Optional<String>`のように、Wrappedに具体的な型を指定して使用
+* `Wrapped?`というシンタックスシュガーとなっているので、`Optional<Int>`は`Int?`と同じ。
 
 ## Optional\<Wrapped\>型のアンラップ
 Optional\<Wrapped\>型の値からWrapped型の値を取り出すことを`アンラップ`という。  
